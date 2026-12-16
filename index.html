@@ -205,6 +205,41 @@
     color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
   }
   .btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+
+  .hol-chip {
+    display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 11px;
+    font-weight: 700; margin: 2px 3px 2px 0; white-space: nowrap;
+  }
+  .hol-c9 { background: rgba(49,130,246,0.14); color: #1b64da; }
+  .hol-c3 { background: rgba(139,92,246,0.14); color: #6d28d9; }
+  .hol-c5 { background: rgba(245,158,11,0.16); color: #b45309; }
+  .hol-c10 { background: rgba(3,178,108,0.14); color: #047857; }
+  .hol-def { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+  .hol-edu { background: transparent; color: var(--sub); border: 1px dashed var(--line); font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .hol-c9 { color: #7bb4ff; }
+    .hol-c3 { color: #c4b5fd; }
+    .hol-c5 { color: #fcd34d; }
+    .hol-c10 { color: #6ee7b7; }
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+  .cal-w { text-align: center; font-size: 11px; font-weight: 700; color: var(--sub); padding-bottom: 4px; }
+  .cal-cell {
+    min-height: 78px; background: var(--bg); border-radius: 10px; padding: 6px;
+    border: 1px solid transparent; display: flex; flex-direction: column; gap: 3px;
+  }
+  .cal-cell.today { border-color: var(--accent); background: var(--accent-bg); }
+  .cal-cell.empty { background: transparent; }
+  .cal-d { font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .cal-d.sun { color: var(--warn); }
+  .cal-d.sat { color: var(--accent); }
+  .cal-mini { font-size: 10px; line-height: 1.25; padding: 2px 4px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 680px) {
+    .cal-grid { gap: 4px; }
+    .cal-cell { min-height: 62px; padding: 4px; }
+    .cal-mini { font-size: 9.5px; padding: 1px 3px; }
+  }
+
 </style>
 </head>
 <body>
@@ -382,6 +417,33 @@ const DEFAULT_DATA = {
     { day: '16', w: '수', vals: { '잠실점': 0, '잠실롯데점': 0, '석촌역점': 0, '방이역점': 0, '개롱역점': 0 } }
   ]
 };
+
+
+const DEFAULT_HOLIDAYS = {"updatedAt": "2026-12-16 11:19", "month": "2026-12", "days": {"2026-12-01": [{"name": "동원 휴무", "colorId": "5"}], "2026-12-02": [{"name": "동호", "colorId": "10"}, {"name": "준희", "colorId": "3"}, {"name": "윤정", "colorId": "3"}, {"name": "성구 휴무", "colorId": ""}], "2026-12-03": [{"name": "윤정", "colorId": "3"}, {"name": "준희(본사교육)", "colorId": "3"}, {"name": "성원휴무", "colorId": ""}, {"name": "도희 휴무", "colorId": "5"}, {"name": "병규 휴무", "colorId": ""}, {"name": "윰휴무1", "colorId": "9"}], "2026-12-04": [{"name": "원호 휴무", "colorId": ""}, {"name": "병규 오후 반반차", "colorId": ""}, {"name": "용석", "colorId": "10"}, {"name": "용준", "colorId": "3"}, {"name": "창헌연차", "colorId": "9"}], "2026-12-05": [{"name": "현진 휴무", "colorId": "5"}, {"name": "태우", "colorId": "3"}, {"name": "용준", "colorId": "3"}, {"name": "동호", "colorId": "10"}, {"name": "수진 휴무", "colorId": ""}, {"name": "민석1", "colorId": "9"}], "2026-12-06": [{"name": "준희", "colorId": "3"}, {"name": "태우", "colorId": "3"}], "2026-12-07": [{"name": "동원 휴무", "colorId": "5"}], "2026-12-08": [{"name": "동원 휴무", "colorId": "5"}, {"name": "성구 휴무", "colorId": ""}, {"name": "준희", "colorId": "3"}, {"name": "윤정", "colorId": "3"}, {"name": "윰휴무2", "colorId": "9"}], "2026-12-09": [{"name": "수진 오후 반차", "colorId": ""}, {"name": "민석 10시교육", "colorId": "9"}], "2026-12-10": [{"name": "수진 휴무", "colorId": ""}, {"name": "용준", "colorId": "3"}, {"name": "동호", "colorId": "10"}, {"name": "태우", "colorId": "3"}, {"name": "현진 휴무", "colorId": "5"}, {"name": "원호 연차", "colorId": ""}, {"name": "병규 쌍방향 교육", "colorId": ""}, {"name": "민석2", "colorId": "9"}], "2026-12-11": [{"name": "태우", "colorId": "3"}, {"name": "준희연차", "colorId": "3"}, {"name": "성원 휴무", "colorId": ""}, {"name": "수진 쌍방향 교육", "colorId": ""}, {"name": "동호 쌍방향 교육", "colorId": ""}, {"name": "원호 쌍방향 교육", "colorId": ""}, {"name": "창헌연차", "colorId": "9"}], "2026-12-12": [{"name": "원호 휴무", "colorId": ""}, {"name": "용석", "colorId": "10"}, {"name": "용준", "colorId": "3"}, {"name": "병규 휴무", "colorId": ""}, {"name": "윤정", "colorId": "3"}, {"name": "도희 휴무", "colorId": "5"}, {"name": "창헌2", "colorId": "9"}], "2026-12-13": [{"name": "준희", "colorId": "3"}], "2026-12-14": [{"name": "용석(연차)", "colorId": "10"}, {"name": "동원 연차", "colorId": "5"}, {"name": "병규 휴무", "colorId": ""}, {"name": "민석3", "colorId": "9"}], "2026-12-15": [{"name": "원호 연차", "colorId": ""}, {"name": "용석(연차)", "colorId": "10"}, {"name": "윤정", "colorId": "3"}, {"name": "태우반차0.75", "colorId": "3"}, {"name": "용준 교육", "colorId": ""}, {"name": "성구 쌍방향 교육", "colorId": ""}, {"name": "창헌2시교육", "colorId": "9"}], "2026-12-16": [{"name": "용석(연차)", "colorId": "10"}, {"name": "윤정", "colorId": "3"}, {"name": "태우연차", "colorId": "3"}, {"name": "원호 휴무", "colorId": ""}, {"name": "성원 쌍방향 교육", "colorId": ""}, {"name": "신유미오후반차", "colorId": ""}], "2026-12-17": [{"name": "용석(연차)", "colorId": "10"}, {"name": "준희", "colorId": "3"}, {"name": "태우연차", "colorId": "3"}, {"name": "도희 연차", "colorId": "5"}, {"name": "성구 휴무", "colorId": ""}, {"name": "개롱역 지원", "colorId": "10"}, {"name": "신유미휴무", "colorId": ""}, {"name": "윰휴무3", "colorId": "9"}], "2026-12-18": [{"name": "동호", "colorId": "10"}, {"name": "성원 휴무", "colorId": ""}, {"name": "병규 오후 반반차", "colorId": ""}, {"name": "도희 휴무", "colorId": "5"}, {"name": "용석", "colorId": "10"}, {"name": "태우(25일대체)", "colorId": "3"}], "2026-12-19": [{"name": "용석", "colorId": "10"}, {"name": "용준", "colorId": "3"}, {"name": "수진 휴무", "colorId": ""}, {"name": "현진 휴무", "colorId": "5"}, {"name": "태우", "colorId": "3"}, {"name": "창헌3", "colorId": "9"}], "2026-12-20": [{"name": "용준", "colorId": "3"}, {"name": "준희", "colorId": "3"}], "2026-12-21": [{"name": "수진 휴무", "colorId": ""}, {"name": "동원 휴무", "colorId": "5"}, {"name": "동호", "colorId": "10"}], "2026-12-22": [{"name": "윤정", "colorId": "3"}, {"name": "병규 오후 반반차", "colorId": ""}, {"name": "성원 휴무", "colorId": ""}], "2026-12-23": [{"name": "성원연차", "colorId": ""}, {"name": "윤정(25일대체)", "colorId": "3"}, {"name": "원호 휴무", "colorId": ""}, {"name": "현진 휴무", "colorId": "5"}, {"name": "민석4", "colorId": "9"}], "2026-12-24": [{"name": "준희연차", "colorId": "3"}, {"name": "윤정연차", "colorId": "3"}, {"name": "민석연차", "colorId": "9"}], "2026-12-25": [{"name": "수진 휴무", "colorId": ""}, {"name": "용준", "colorId": "3"}, {"name": "도희 휴무", "colorId": "5"}, {"name": "병규 휴무", "colorId": ""}, {"name": "준희", "colorId": "3"}, {"name": "창헌4", "colorId": "9"}], "2026-12-26": [{"name": "도희 휴무", "colorId": "5"}, {"name": "성구 휴무", "colorId": ""}, {"name": "용준", "colorId": "3"}, {"name": "성원 휴무", "colorId": ""}, {"name": "태우", "colorId": "3"}, {"name": "용석", "colorId": "10"}, {"name": "윰휴무4", "colorId": "9"}], "2026-12-27": [{"name": "태우", "colorId": "3"}, {"name": "준희", "colorId": "3"}], "2026-12-28": [{"name": "동원 휴무", "colorId": "5"}, {"name": "용준", "colorId": "3"}, {"name": "동호(연차)", "colorId": "10"}, {"name": "창헌5", "colorId": "9"}], "2026-12-29": [{"name": "윤정", "colorId": "3"}, {"name": "윰휴무5", "colorId": "9"}], "2026-12-30": [{"name": "성구 휴무", "colorId": ""}, {"name": "윤정연차", "colorId": "3"}, {"name": "현진 휴무", "colorId": "5"}, {"name": "준희", "colorId": "3"}], "2026-12-31": [{"name": "원호 휴무", "colorId": ""}, {"name": "도희 연차", "colorId": "5"}, {"name": "병규 휴무", "colorId": ""}, {"name": "태우", "colorId": "3"}, {"name": "준희 연차", "colorId": ""}, {"name": "민석5", "colorId": "9"}]}};
+let holidaysData = DEFAULT_HOLIDAYS;
+
+function holClass(item) {
+  if (item.name.includes('교육')) return 'hol-edu';
+  if (item.colorId === '9') return 'hol-c9';
+  if (item.colorId === '3') return 'hol-c3';
+  if (item.colorId === '5') return 'hol-c5';
+  if (item.colorId === '10') return 'hol-c10';
+  return 'hol-def';
+}
+
+function loadRemoteHolidays() {
+  try {
+    fetch('./holidays.json?t=' + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.days) {
+          holidaysData = d;
+          if (currentTab === 'calendar') renderCalendar();
+        }
+      })
+      .catch(() => {});
+  } catch (e) {}
+}
 
 let state = loadState();
 let currentTab = 'cluster';
@@ -709,23 +771,79 @@ function renderTrend() {
 }
 
 function renderCalendar() {
+  const days = holidaysData.days || {};
+  const todayK = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const todayList = days[todayK] || [];
+  const firstDow = new Date(2026, 11, 1).getDay(); // 2026-12-01 = Tuesday(2)
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push('<div class="cal-cell empty"></div>');
+  for (let d = 1; d <= 31; d++) {
+    const ds = `2026-12-${String(d).padStart(2, '0')}`;
+    const items = days[ds] || [];
+    const dow = (firstDow + d - 1) % 7;
+    const isToday = ds === todayK;
+    cells.push(`
+      <div class="cal-cell ${isToday ? 'today' : ''}">
+        <div class="cal-d ${dow===0?'sun':dow===6?'sat':''}">
+          <span>${d}</span>
+          ${isToday ? '<span style="font-size:9px;color:var(--accent);">오늘</span>' : ''}
+        </div>
+        ${items.slice(0, 4).map(it => `<div class="cal-mini ${holClass(it)}" title="${it.name}">${it.name}</div>`).join('')}
+        ${items.length > 4 ? `<div style="font-size:9.5px;color:var(--sub);font-weight:700;">+${items.length - 4}명</div>` : ''}
+      </div>
+    `);
+  }
+
+  const upcomingRows = Object.keys(days).sort().filter(k => k >= todayK).map(k => {
+    const dt = new Date(k + 'T00:00:00+09:00');
+    const w = ['일','월','화','수','목','금','토'][dt.getDay()];
+    const items = days[k] || [];
+    return `
+      <tr>
+        <td style="white-space:nowrap;"><strong>${k.slice(5)} (${w})</strong>${k===todayK?' <span class="badge" style="padding:1px 6px;font-size:10px;">오늘</span>':''}</td>
+        <td>${items.map(it => `<span class="hol-chip ${holClass(it)}">${it.name}</span>`).join('')}</td>
+      </tr>
+    `;
+  }).join('');
+
   document.getElementById('tab-calendar').innerHTML = `
-    <div class="page-head"><div><h1>월간 영업일 · 매장 운영</h1><p>경과 ${state.elapsedDays}영업일 / 전체 ${state.totalDays}영업일</p></div>
-    <button class="pill-btn primary" onclick="openSettings()">영업일 수정</button></div>
+    <div class="page-head">
+      <div>
+        <h1>12월 휴무표 · 영업일</h1>
+        <p>구글 캘린더 자동 연동 (${holidaysData.updatedAt || '최신'}) · 경과 ${state.elapsedDays} / ${state.totalDays}영업일</p>
+      </div>
+      <button class="pill-btn primary" onclick="openSettings()">영업일 수정</button>
+    </div>
+
     <div class="card">
+      <div class="card-head">
+        <div class="card-title">📌 오늘 (${todayK.slice(5)}) 휴무 · 변동</div>
+        <span class="badge">${todayList.length}건</span>
+      </div>
+      <div>${todayList.length ? todayList.map(it => `<span class="hol-chip ${holClass(it)}">${it.name}</span>`).join('') : '<span class="sub-txt">등록된 휴무 없음</span>'}</div>
+      <div style="margin-top:10px; font-size:11.5px; color:var(--sub);">
+        <span class="hol-chip hol-c9">방이역점</span>
+        <span class="hol-chip hol-c3">보라</span>
+        <span class="hol-chip hol-c5">노랑</span>
+        <span class="hol-chip hol-c10">초록/지원</span>
+        <span class="hol-chip hol-edu">교육</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">🗓️ 2026년 12월 전체 휴무 달력</div><span class="sub-txt">구글 캘린더 기준</span></div>
+      <div class="cal-grid">
+        <div class="cal-w" style="color:var(--warn);">일</div><div class="cal-w">월</div><div class="cal-w">화</div>
+        <div class="cal-w">수</div><div class="cal-w">목</div><div class="cal-w">금</div><div class="cal-w" style="color:var(--accent);">토</div>
+        ${cells.join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">📋 오늘 이후 일자별 휴무 상세</div><span class="sub-txt">12월 말까지</span></div>
       <table class="duty-table">
-        <thead><tr><th>매장</th><th>경과 영업일</th><th>전체 영업일</th><th>잔여 영업일</th><th>상태</th></tr></thead>
-        <tbody>
-          ${STORES.map(s => `
-            <tr>
-              <td><strong>${s}</strong></td>
-              <td>${state.elapsedDays}일</td>
-              <td>${state.totalDays}일</td>
-              <td>${Math.max(1, state.totalDays - state.elapsedDays)}일</td>
-              <td><span class="duty-chip">정상 영업</span></td>
-            </tr>
-          `).join('')}
-        </tbody>
+        <thead><tr><th style="width:92px;">날짜</th><th>휴무 · 연차 · 교육</th></tr></thead>
+        <tbody>${upcomingRows}</tbody>
       </table>
     </div>
   `;
@@ -874,6 +992,7 @@ function roundRect(ctx, x, y, w, h, r, fill) {
 
 checkLock();
 renderAll();
+loadRemoteHolidays();
 </script>
 </body>
 </html>
