@@ -439,10 +439,43 @@ function loadRemoteHolidays() {
         if (d && d.days) {
           holidaysData = d;
           if (currentTab === 'calendar') renderCalendar();
+          if (currentTab === 'cluster') renderCluster();
         }
       })
       .catch(() => {});
   } catch (e) {}
+}
+
+function getTodayLeaveSummary() {
+  const days = holidaysData.days || {};
+  const todayK = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const raw = days[todayK] || [];
+  const dt = new Date(todayK + 'T00:00:00+09:00');
+  const dow = ['일','월','화','수','목','금','토'][dt.getDay()];
+
+  const hasYum = raw.some(it => /^윰/.test(it.name));
+  const leaves = [];
+  const notes = [];
+
+  for (const it of raw) {
+    const n = (it.name || '').trim();
+    if (!n) continue;
+    if (n.includes('지원') || n.includes('교육')) {
+      notes.push(n);
+      continue;
+    }
+    if (hasYum && /^신유미/.test(n)) continue;
+    let store = '';
+    if (it.colorId === '9' || /^(창헌|민석|윰|신유미)/.test(n)) store = '방이역점';
+    else if (it.colorId === '3' || /^(윤정|준희|용준|태우)/.test(n)) store = '잠실롯데점';
+    else if (it.colorId === '10' || /^(동호|용석)/.test(n)) store = '개롱역점';
+    else if (/^성구/.test(n)) store = '잠실점';
+
+    let label = n;
+    if (hasYum && /^윰/.test(n) && !n.includes('신유미')) label = `${n} (신유미)`;
+    leaves.push({ ...it, store, label });
+  }
+  return { todayK, dow, leaves, notes };
 }
 
 let state = loadState();
@@ -649,6 +682,28 @@ function renderCluster() {
     </div>
   `;
 
+  const todayHol = getTodayLeaveSummary();
+  const todayLeaveCardHtml = `
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <div>
+          <div class="card-title">🏖️ 오늘 (${todayHol.todayK.slice(5)} ${todayHol.dow}) 당일 휴무자</div>
+          <div class="sub-txt">전 매장 구성원 기준 · 구글 캘린더 자동 연동</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge">${todayHol.leaves.length}명</span>
+          <button class="pill-btn" style="padding:5px 10px;font-size:11.5px;" onclick="switchTab('calendar')">전체 휴무표 ›</button>
+        </div>
+      </div>
+      <div>
+        ${todayHol.leaves.length
+          ? todayHol.leaves.map(it => `<span class="hol-chip ${holClass(it)}">${it.store ? `[${it.store}] ` : ''}${it.label}</span>`).join('')
+          : '<span class="sub-txt">오늘 등록된 휴무자가 없습니다.</span>'}
+      </div>
+      ${todayHol.notes.length ? `<div class="sub-txt" style="margin-top:8px;font-size:11.5px;">참고 (지원·교육): ${todayHol.notes.join(' · ')}</div>` : ''}
+    </div>
+  `;
+
   document.getElementById('tab-cluster').innerHTML = `
     <div class="page-head">
       <div>
@@ -661,6 +716,7 @@ function renderCluster() {
         <span class="ctrl-box">경과 ${state.elapsedDays} / ${state.totalDays}일</span>
       </div>
     </div>
+    ${todayLeaveCardHtml}
     <div class="two-col"><div>${leftHtml}</div><div>${rightHtml}</div></div>
   `;
 }
